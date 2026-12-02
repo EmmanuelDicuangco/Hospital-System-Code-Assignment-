@@ -57,7 +57,6 @@ class HospitalRoom:
         self.patient = None
 
     def admit(self, patient):
-        # Both the room and the patient must be available.
         if self.patient is not None:
             return False
         if patient.room is not None:
