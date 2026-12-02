@@ -172,3 +172,17 @@ class MedicalRecord:
         prescription = Prescription(prescription_id, doctor, medicine, dosage, quantity)
         self.prescriptions.append(prescription)
         return prescription
+
+
+if __name__ == "__main__":
+    patient = Patient("P1", "Emmanuel", 30)
+    room = HospitalRoom("101", "Private")
+    room.admit(patient)
+
+    bill = Bill("B1", patient)
+    bill.add_charge("Consultation", 50)
+    bill.add_charge("Medicine", 20)
+
+    print(patient.get_details())
+    print("Room number:", patient.get_room_number())
+    print("Bill total:", bill.calculate_total())
